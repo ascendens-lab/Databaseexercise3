@@ -25,15 +25,12 @@ create table workout_class(
 insert into instructor (instructor_name, instructor_phone)
     values ('Annika Hansson' , '0704357654');
 
-
-
-set @weekday = 'FRIDAY';
-set @start_time = '17:00:00';
-set @instructor_id = 3;
-
+set @weekday = 'WEDNESDAY';
+set @start_time = '10:00:00';
+set @instructor_id = 2;
 insert into workout_class (work_out_name, weekday, start_time, max_spots, instructor_id)
 
-select 'Zumba', @weekday, @start_time, 15,@instructor_id
+select 'Aerobics', @weekday, @start_time, 15,@instructor_id
 
 where not exists(
     select 1
@@ -43,6 +40,13 @@ where not exists(
     and start_time = @start_time
     and instructor_id = @instructor_id
     );
+
+ -- 3.
+
+ select start_time, work_out_name
+ from  workout_class
+ where weekday = 'WEDNESDAY'
+ order by start_time;
 
 
 
