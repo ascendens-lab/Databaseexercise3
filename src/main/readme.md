@@ -48,7 +48,7 @@ from  workout_class
 where weekday = 'WEDNESDAY'
 order by start_time;
 
-![img.png](img.png)
+![img_1.png](img_1.png)
 
 -- 4.
 

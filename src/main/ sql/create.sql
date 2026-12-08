@@ -43,7 +43,7 @@ where not exists(
 
  -- 3.
 
- select start_time, work_out_name
+ select start_time, work_out_name, weekday
  from  workout_class
  where weekday = 'WEDNESDAY'
  order by start_time;
