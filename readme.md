@@ -48,20 +48,20 @@ from  workout_class
 where weekday = 'WEDNESDAY'
 order by start_time;
 
-![img_1.png](img_1.png)
+![img_1.png](src/main/img_1.png)
 
 select  work_out_name, workout_class.weekday, workout_class.start_time, instructor_name
 from workout_class
 join instructor on instructor.instructor_id = workout_class.instructor_id
 
-![img_2.png](img_2.png)
+![img_2.png](src/main/img_2.png)
 
 select instructor_name, count(workout_class_id)
 from workout_class
 join instructor on instructor.instructor_id = workout_class.instructor_id
 group by instructor_name;
 
-![img_5.png](img_5.png)
+![img_5.png](src/main/img_5.png)
 
 select instructor_name, count(workout_class_id)
 from instructor
@@ -69,6 +69,6 @@ left join workout_class on  workout_class.instructor_id =instructor.instructor_i
 group by instructor_name
 having count(workout_class_id) = 0;
 
-![img_4.png](img_4.png)
+![img_4.png](src/main/img_4.png)
 
 
