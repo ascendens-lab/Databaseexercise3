@@ -12,8 +12,20 @@ public class Instructor {
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @Column(name= "instructor_name")
     private String name;
+
+    @Column(name = "instructor_phone")
     private String phone;
+
+    public Instructor() {
+    }
+
+    public Instructor(String name,String phone){
+        this.name = name;
+        this.phone = phone;
+    }
+
 
     @OneToMany(mappedBy = "instructor")
     private List<WorkoutClass> workoutClasses;
@@ -22,6 +34,8 @@ public class Instructor {
         return id;
 
     }
+
+
     public int setId (int id){
        return this.id = id;
     }
@@ -35,11 +49,13 @@ public class Instructor {
     }
 
     public String getPhone(){
-        return this.phone = phone;
+        return phone;
     }
 
     public String setPhone(String phone){
         return this.phone = phone;
     }
+
 }
+
 

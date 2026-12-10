@@ -3,6 +3,23 @@
              version="3.2">
 
     <persistence-unit name="gymb">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>gymb.Instructor</class>
+        <class>gymb.WorkoutClass</class>
+        <properties>
+            <property
+                name = "jakarta.persistence.jdbc.url"
+                value = "jdbc:mysql://localhost:3306/gymb"/>
+
+            <property name="jakarta.persistence.jdbc.user"
+                      value="root"/>
+            <property name="jakarta.persistence.jdbc.password"
+                      value="secret"/>
+            <property name="jakarta.persistence.jdbc.driver"
+                      value="com.mysql.cj.jdbc.Driver"/>
+        </properties>
+
+
 
     </persistence-unit>
 
