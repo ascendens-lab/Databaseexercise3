@@ -65,3 +65,7 @@ left join workout_class on  workout_class.instructor_id =instructor.instructor_i
 group by instructor_name
 having count(workout_class_id) = 0;
 
+-- 4.
+
+
+
