@@ -1,7 +1,11 @@
 package gymb;
 
+
+
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
+
+import java.time.LocalTime;
 
 public class Main {
 
@@ -10,24 +14,20 @@ public class Main {
       EntityManagerFactory emf = Persistence.createEntityManagerFactory("gymb");
       var repository = new WorkoutClassRepository(emf);
 
-       try( var em = emf.createEntityManager();){
+       repository.createInstructor("Sven Tumba", "070-295 45 98");
+       repository.createWorkOut("Zumba","WEDNESDAY", LocalTime.of(12,00), 20 );
 
-//           Instructor instructor = new Instructor("Anders Svensson", "079-487 35 32");
-//           em.getTransaction().begin();
-//           em.persist(instructor);
-//           em.getTransaction().commit();
-
-
-
-
-
-
-
-
-       } finally {
-           emf.close();
-       }
-
-
-    }
+C
 }
+
+}
+
+
+//       try( var em = emf.createEntityManager();){
+//
+//       } finally {
+//           emf.close();
+//       }
+//
+//
+//    }

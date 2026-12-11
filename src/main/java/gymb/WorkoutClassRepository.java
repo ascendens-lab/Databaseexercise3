@@ -1,14 +1,68 @@
 package gymb;
 
 import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
+
+import java.time.LocalTime;
+
 
 public class WorkoutClassRepository {
+    EntityManagerFactory emf = Persistence.createEntityManagerFactory("gymb");
 
-    private final EntityManagerFactory emf;
-
-    public WorkoutClassRepository(EntityManagerFactory emf){
+    public WorkoutClassRepository(EntityManagerFactory emf) {
         this.emf = emf;
     }
 
+    public void createInstructor(String n, String p) {
+        try (var em = emf.createEntityManager()) {
 
+            try {
+                Instructor instructor = new Instructor(n, p);
+                em.getTransaction().begin();
+                em.persist(instructor);
+                em.getTransaction().commit();
+            } catch (Exception e) {
+                if (em.getTransaction().isActive()) {
+                    em.getTransaction().rollback();
+                }
+                throw e;
+            }
+        }
+    }
+
+    public void createWorkOut(String workoutname, String weekday, LocalTime startTime, Integer maxSpots) {
+        try (var em = emf.createEntityManager()) {
+
+            try {
+                var workout = new WorkoutClass(workoutname, weekday, startTime, maxSpots);
+                em.getTransaction().begin();
+                em.persist(workout);
+                em.getTransaction().commit();
+            } catch (Exception e) {
+                if (em.getTransaction().isActive()) {
+                    em.getTransaction().rollback();
+                }
+                throw e;
+            }
+        }
+
+//        public void upDate () {
+//            var em = emf.createEntityManager();
+//
+//            em.getTransaction().begin();
+//            em.persist(instuctor);
+//            em.getTransaction().commit();
+//
+//        }
+
+
+// public void findById(Integer id) {
+//    var em = emf.createEntityManager();
+//
+//         em.find(WorkoutClass.class,id);
+//
+//
+// }
+
+    }
 }
