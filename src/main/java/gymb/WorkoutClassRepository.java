@@ -76,7 +76,7 @@ public class WorkoutClassRepository {
                 try {
                     var found = em.find(WorkoutClass.class, id);
 
-                    IO.print(found.getMaxSpots() + ": " + found.getWorkout());
+                    IO.print(id + ": " + found.getWorkout());
 
                 } catch (Exception e) {
                     if (em.getTransaction().isActive()) {

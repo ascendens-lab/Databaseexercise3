@@ -21,12 +21,12 @@ public class Main {
 
 //            repository.createInstructor("Sven Tumba", "070-295 45 98");
 //            repository.createWorkOut("Zumba", "MONDAY", LocalTime.of(18, 0), 20);
-//            repository.upDateWorkOut(3,"Aerobics", "SUNDAY", LocalTime.of(15,30),15, 2);
-//             repository.findById(2);
+            repository.upDateWorkOut(2,"Zumba", "SUNDAY", LocalTime.of(15,30),15, 2);
+//             repository.findById(4);
 //                repository.findAll();
 //            repository.findByWeekday("THURSDAY");
 
-            repository.deleteById(5);
+//            repository.deleteById(5);
 
 
 

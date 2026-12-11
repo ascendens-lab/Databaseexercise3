@@ -383,9 +383,11 @@ repository.upDateWorkOut(3,"Aerobics", "SUNDAY", LocalTime.of(15,30),15, 2);
 
 ###  findById
 
-repository.findById(2);
+repository.findById(4);
 
-![img_6.png](img_6.png)
+![img_12.png](img_12.png)
+
+
 
 ### findAll
 
