@@ -17,7 +17,7 @@ public class Main {
        repository.createInstructor("Sven Tumba", "070-295 45 98");
        repository.createWorkOut("Zumba","WEDNESDAY", LocalTime.of(12,00), 20 );
 
-C
+
 }
 
 }
