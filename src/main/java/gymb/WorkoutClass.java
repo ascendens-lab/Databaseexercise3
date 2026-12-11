@@ -18,7 +18,7 @@ public class WorkoutClass {
     @Column(name = "work_out_name")
     private String workOut;
 
-    @Column
+    @Column (name = "weekday")
     private String weekday;
 
     @Column (name = "start_time")

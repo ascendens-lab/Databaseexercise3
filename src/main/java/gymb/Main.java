@@ -17,10 +17,12 @@ public class Main {
             var repository = new WorkoutClassRepository(emf);
 
 //            repository.createInstructor("Sven Tumba", "070-295 45 98");
-//            repository.createWorkOut("Zumba", "FRIDAY", LocalTime.of(18, 0), 20);
+//            repository.createWorkOut("Zumba", "MONDAY", LocalTime.of(18, 0), 20);
 //            repository.upDateWorkOut(1,"Aerobics", "SUNDAY", LocalTime.of(14,30),15);
 //              repository.findById(2);
-            repository.findAll();
+//                repository.findAll();
+            repository.findByWeekday("MONDAY");
+
 
 
 

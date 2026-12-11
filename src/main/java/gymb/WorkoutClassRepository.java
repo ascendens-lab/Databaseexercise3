@@ -98,6 +98,28 @@ public class WorkoutClassRepository {
                     }
                 }
 
+                public void  findByWeekday(String weekday) {
+                    try (var em = emf.createEntityManager()) {
+                        try {
+                            var found = em.createQuery("SELECT w FROM WorkoutClass w WHERE w.weekday = :day",
+                                            WorkoutClass.class)
+                                    .setParameter("day", weekday)
+                                    .getResultList();
+
+                            for (WorkoutClass workout : found) {
+                                IO.println( workout.getWeekday() + ": " +workout.getWorkout()+ ", " +workout.getStartTime()
+                                        );
+                            }
+
+                        } catch (Exception e) {
+                            if (em.getTransaction().isActive()) {
+                                em.getTransaction().rollback();
+                            }
+                            throw e;
+                        }
+                    }
+                }
+
 
         }
 
