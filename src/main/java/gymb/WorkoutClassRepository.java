@@ -82,7 +82,6 @@ public class WorkoutClassRepository {
             }
         }
 
-
             public void findAll() {
                     try (var em = emf.createEntityManager()) {
                         var found = em.createQuery("SELECT w FROM WorkoutClass w", WorkoutClass.class)
@@ -97,7 +96,6 @@ public class WorkoutClassRepository {
 
                     }
                 }
-
                 public void  findByWeekday(String weekday) {
                     try (var em = emf.createEntityManager()) {
                         try {
@@ -120,8 +118,30 @@ public class WorkoutClassRepository {
                     }
                 }
 
+    public void deleteById(Integer id) {
+        try (var em = emf.createEntityManager()) {
+            try {
+                var found = em.find(WorkoutClass.class, id);
 
+                em.getTransaction().begin();
+                em.remove(found);
+                em.getTransaction().commit();
+
+
+            } catch (Exception e) {
+                if (em.getTransaction().isActive()) {
+                    em.getTransaction().rollback();
+                }
+                throw e;
+            }
         }
+    }
+
+
+
+}
+
+
 
 
 

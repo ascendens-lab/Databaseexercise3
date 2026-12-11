@@ -21,7 +21,9 @@ public class Main {
 //            repository.upDateWorkOut(1,"Aerobics", "SUNDAY", LocalTime.of(14,30),15);
 //              repository.findById(2);
 //                repository.findAll();
-            repository.findByWeekday("MONDAY");
+//            repository.findByWeekday("MONDAY");
+
+            repository.deleteById(15);
 
 
 
