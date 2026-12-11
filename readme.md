@@ -1,4 +1,4 @@
-# Inlämningsuppgift3
+# Inlämningsuppgift 3
 
 #### 1.
 drop database if exists gymb;
