@@ -9,25 +9,20 @@ import java.time.LocalTime;
 
 public class Main {
 
-    public static void main(String[] args){
+    public static void main(String[] args) {
 
-      EntityManagerFactory emf = Persistence.createEntityManagerFactory("gymb");
-      var repository = new WorkoutClassRepository(emf);
+        EntityManagerFactory emf =
+                Persistence.createEntityManagerFactory("gymb");
 
-       repository.createInstructor("Sven Tumba", "070-295 45 98");
-       repository.createWorkOut("Zumba","WEDNESDAY", LocalTime.of(12,00), 20 );
+        try {
+            var repository = new WorkoutClassRepository(emf);
 
+            repository.createInstructor("Sven Tumba", "070-295 45 98");
+            repository.createWorkOut("Zumba", "WEDNESDAY",
+                    LocalTime.of(12, 0), 20);
 
+        } finally {
+            emf.close();
+        }
+    }
 }
-
-}
-
-
-//       try( var em = emf.createEntityManager();){
-//
-//       } finally {
-//           emf.close();
-//       }
-//
-//
-//    }
