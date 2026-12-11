@@ -1,6 +1,7 @@
 -- 1.
 drop database if exists gymb;
 create database gymb;
+USE gymb;
 
 create table instructor (
     instructor_id int primary key auto_increment,
@@ -16,7 +17,7 @@ create table workout_class(
     weekday ENUM('MONDAY', 'TUESDAY', 'WEDNESDAY',
         'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'),
     start_time time not null,
-    max_spots int not null check ( workout_class.max_spots > 0 AND max_spots<=20 ),
+    max_spots int CHECK (max_spots > 0 AND max_spots <= 20),
     instructor_id int,
     foreign key ( instructor_id) references instructor(instructor_id)
 );
@@ -27,7 +28,7 @@ insert into instructor (instructor_name, instructor_phone)
 
 set @weekday = 'WEDNESDAY';
 set @start_time = '10:00:00';
-set @instructor_id = 2;
+SET @instructor_id = LAST_INSERT_ID();
 insert into workout_class (work_out_name, weekday, start_time, max_spots, instructor_id)
 
 select 'Aerobics', @weekday, @start_time, 15,@instructor_id
@@ -65,7 +66,13 @@ left join workout_class on  workout_class.instructor_id =instructor.instructor_i
 group by instructor_name
 having count(workout_class_id) = 0;
 
--- 4.
+
+
+
+
+
+
+
 
 
 

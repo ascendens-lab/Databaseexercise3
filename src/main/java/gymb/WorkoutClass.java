@@ -27,14 +27,23 @@ public class WorkoutClass {
     @Column(name ="max_spots")
     private Integer maxSpots;
 
+       public Instructor getInstructor() {
+        return instructor;
+    }
+
+    public void setInstructor(Instructor instructor) {
+        this.instructor = instructor;
+    }
+
     public WorkoutClass() {
     }
 
-    public WorkoutClass( String workOut, String weekday, LocalTime startTime, Integer maxSpots){
+    public WorkoutClass( String workOut, String weekday, LocalTime startTime, Integer maxSpots, Integer instrutorId){
         this.workOut= workOut;
         this.weekday = weekday;
         this.startTime = startTime;
         this.maxSpots = maxSpots;
+
     }
 
 

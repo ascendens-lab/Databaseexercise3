@@ -30,10 +30,10 @@ public class WorkoutClassRepository {
         }
     }
 
-    public void createWorkOut(String workoutname, String weekday, LocalTime startTime, Integer maxSpots) {
+    public void createWorkOut(String workoutname, String weekday, LocalTime startTime, Integer maxSpots, Integer instrutorId) {
         try (var em = emf.createEntityManager()) {
 
-            try {var workout = new WorkoutClass(workoutname, weekday, startTime, maxSpots);
+            try {var workout = new WorkoutClass(workoutname, weekday, startTime, maxSpots, instrutorId);
                 em.getTransaction().begin();
                 em.persist(workout);
                 em.getTransaction().commit();
@@ -46,32 +46,37 @@ public class WorkoutClassRepository {
         }
     }
 
-        public void upDateWorkOut(Integer id, String workoutname, String weekday, LocalTime startTime,Integer maxSpots) {
-            try (var em = emf.createEntityManager()) {
-                try {
-                    var workout = em.find(WorkoutClass.class, id);
+    public void upDateWorkOut(Integer id, String workoutname, String weekday,
+                              LocalTime startTime, Integer maxSpots, Integer instructor_id) {
+        try (var em = emf.createEntityManager()) {
+            try {
+                var workout = em.find(WorkoutClass.class, id);
 
-                    em.getTransaction().begin();
-                    workout.setWorkout(workoutname);
-                    workout.setWeekday(weekday);
-                    workout.setStartTime(startTime);
-                    workout.setMaxSpots(maxSpots);
-                    em.getTransaction().commit();
-                } catch (Exception e) {
-                    if (em.getTransaction().isActive()) {
-                        em.getTransaction().rollback();
-                    }
-                    throw e;
+                em.getTransaction().begin();
+                workout.setWorkout(workoutname);
+                workout.setWeekday(weekday);
+                workout.setStartTime(startTime);
+                workout.setMaxSpots(maxSpots);
+
+                var instructor = em.find(Instructor.class, instructor_id);
+                workout.setInstructor(instructor);
+
+                em.getTransaction().commit();
+            } catch (Exception e) {
+                if (em.getTransaction().isActive()) {
+                    em.getTransaction().rollback();
                 }
+                throw e;
             }
         }
+    }
 
         public void findById(Integer id) {
             try (var em = emf.createEntityManager()) {
                 try {
                     var found = em.find(WorkoutClass.class, id);
 
-                    IO.print(found.getMaxSpots() + found.getWorkout());
+                    IO.print(found.getMaxSpots() + ": " + found.getWorkout());
 
                 } catch (Exception e) {
                     if (em.getTransaction().isActive()) {
