@@ -45,15 +45,20 @@ public class WorkoutClassRepository {
                 throw e;
             }
         }
+    }
 
-//        public void upDate () {
-//            var em = emf.createEntityManager();
-//
-//            em.getTransaction().begin();
-//            em.persist(instuctor);
-//            em.getTransaction().commit();
-//
-//        }
+        public void upDateWorkOut(Integer id, String workoutname, String weekday, LocalTime startTime,Integer maxSpots) {
+            var em = emf.createEntityManager();
+            var workout = em.find(WorkoutClass.class, id);
+
+            em.getTransaction().begin();
+            workout.setWorkout(workoutname);
+            workout.setWeekday(weekday);
+            workout.setStartTime(startTime);
+            workout.setMaxSpots(maxSpots);
+            em.getTransaction().commit();
+
+        }
 
 
 // public void findById(Integer id) {
@@ -65,4 +70,4 @@ public class WorkoutClassRepository {
 // }
 
     }
-}
+

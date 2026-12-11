@@ -17,8 +17,8 @@ public class Main {
             var repository = new WorkoutClassRepository(emf);
 
 //            repository.createInstructor("Sven Tumba", "070-295 45 98");
-//            repository.createWorkOut("Zumba", "WEDNESDAY",
-//                    LocalTime.of(12, 0), 20);
+//            repository.createWorkOut("Zumba", "WEDNESDAY", LocalTime.of(12, 0), 20);
+              repository.upDateWorkOut(1,"Aerobics", "SUNDAY", LocalTime.of(14,30),15);
 
         } finally {
             emf.close();

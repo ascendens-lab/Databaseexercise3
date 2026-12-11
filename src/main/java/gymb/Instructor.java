@@ -10,6 +10,7 @@ public class Instructor {
 
     @Id
     @GeneratedValue (strategy = GenerationType.IDENTITY)
+    @Column(name = "instructor_id")
     private Integer id;
 
     @Column(name= "instructor_name")

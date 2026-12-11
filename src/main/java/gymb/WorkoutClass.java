@@ -12,6 +12,7 @@ public class WorkoutClass {
 
     @Id
     @GeneratedValue (strategy = GenerationType.IDENTITY)
+    @Column(name = "workout_class_id")
     private Integer id;
 
     @Column(name = "work_out_name")
