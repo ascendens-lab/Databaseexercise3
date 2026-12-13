@@ -73,17 +73,12 @@ public class WorkoutClassRepository {
 
         public void findById(Integer id) {
             try (var em = emf.createEntityManager()) {
-                try {
+
                     var found = em.find(WorkoutClass.class, id);
 
                     IO.print(id + ": " + found.getWorkout());
 
-                } catch (Exception e) {
-                    if (em.getTransaction().isActive()) {
-                        em.getTransaction().rollback();
-                    }
-                    throw e;
-                }
+
             }
         }
 

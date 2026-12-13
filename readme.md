@@ -289,21 +289,16 @@ throw e;
 }
 }
 
-        public void findById(Integer id) {
+       public void findById(Integer id) {
             try (var em = emf.createEntityManager()) {
-                try {
+
                     var found = em.find(WorkoutClass.class, id);
 
-IO.print(found.getMaxSpots() + found.getWorkout());
+                    IO.print(id + ": " + found.getWorkout());
 
-} catch (Exception e) {
-if (em.getTransaction().isActive()) {
-em.getTransaction().rollback();
-}
-throw e;
-}
-}
-}
+
+            }
+        }
 
             public void findAll() {
                     try (var em = emf.createEntityManager()) {
